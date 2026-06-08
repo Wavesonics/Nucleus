@@ -7,6 +7,9 @@ package io.github.kdroidfilter.nucleus.desktop.application.dsl
 
 @Suppress("UnnecessaryAbstractClass") // Required abstract for Gradle ObjectFactory.newInstance()
 abstract class SnapSettings {
+    /** Snap name (meta/snap.yaml + Store namespace). Default: packageName */
+    var name: String? = null
+
     /** Confinement level. Default: [SnapConfinement.Strict] */
     var confinement: SnapConfinement = SnapConfinement.Strict
 

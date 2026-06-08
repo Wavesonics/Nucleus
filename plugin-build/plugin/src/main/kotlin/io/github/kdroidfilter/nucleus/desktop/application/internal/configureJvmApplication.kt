@@ -802,6 +802,15 @@ private fun JvmApplicationContext.configureElectronBuilderPackageTask(
     packageTask.executableName.set(
         project.provider {
             val dist = app.nativeDistributions
+            // electron-builder derives the snap's name (meta/snap.yaml + Store namespace)
+            // from executableName.toLowerCase(), so an explicit snap.name override is routed
+            // through here. The launcher alias is named after executableName too, keeping the
+            // in-snap command consistent with the overridden name.
+            if (packageTask.targetFormat == TargetFormat.Snap) {
+                dist.linux.snap.name
+                    ?.takeIf { it.isNotBlank() }
+                    ?.let { return@provider it }
+            }
             val platformName =
                 when (currentOS) {
                     OS.Linux -> dist.linux.packageName

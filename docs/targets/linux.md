@@ -126,6 +126,9 @@ sudo apt-get install -y libfuse2
 ```kotlin
 linux {
     snap {
+        // Override the snap name (meta/snap.yaml + Snap Store namespace).
+        name = "my-cool-app"
+
         // Confinement level
         confinement = SnapConfinement.Strict // Strict, Classic, Devmode
 
@@ -296,6 +299,7 @@ No manual `desktopEntries` override is needed for MimeType.
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
+| `name` | `String?` | `null` (uses `packageName`) | Snap name (`meta/snap.yaml` + Store namespace) |
 | `confinement` | `SnapConfinement` | `Strict` | Confinement level |
 | `grade` | `SnapGrade` | `Stable` | Release grade |
 | `summary` | `String?` | `null` | Snap summary |
